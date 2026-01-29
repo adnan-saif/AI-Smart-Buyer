@@ -1,0 +1,1587 @@
+/* Main background gradient*/
+.stApp {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    background-attachment: fixed;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Standardize ALL horizontal rules (st.markdown("---")) */
+hr {
+    height: 3px !important;
+    background: linear-gradient(90deg, transparent, #3498db, #9b59b6, #e74c3c, transparent) !important;
+    border: none !important;
+    margin: 2rem 0 !important;
+    border-radius: 3px !important;
+    animation: hrGlow 3s ease-in-out infinite !important;
+}
+
+@keyframes hrGlow {
+    0%, 100% { opacity: 0.8; }
+    50% { opacity: 1; }
+}
+
+/* Make sure all horizontal separators in Streamlit are consistent */
+.stMarkdown hr,
+div[data-testid="stHorizontalBlock"] hr,
+.st-emotion-cache-1dp5vir hr {
+    height: 3px !important;
+    background: linear-gradient(90deg, transparent, #3498db, #9b59b6, #e74c3c, transparent) !important;
+    border: none !important;
+    margin: 2rem 0 !important;
+    border-radius: 3px !important;
+}
+
+/* Animated Gradient Header*/
+.main-header {
+    font-size: 3.5rem;
+    background: linear-gradient(45deg, #2c3e50, #3498db, #9b59b6, #e74c3c);
+    background-size: 400% 400%;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-align: center;
+    margin-bottom: 2rem;
+    font-weight: 700;
+    padding: 1rem;
+    animation: gradientShift 8s ease infinite;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Sub-header with sliding line - EXACT SAME */
+.sub-header {
+    font-size: 2rem;
+    color: #2c3e50;
+    border-bottom: 3px solid #3498db;
+    padding-bottom: 0.8rem;
+    margin-bottom: 2rem;
+    font-weight: 600;
+    position: relative;
+    overflow: hidden;
+}
+
+.sub-header::after {
+    content: '';
+    position: absolute;
+    bottom: -3px;
+    left: -100%;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #e74c3c, transparent);
+    animation: slideLine 3s ease-in-out infinite;
+}
+
+@keyframes slideLine {
+    0% { left: -100%; }
+    50% { left: 100%; }
+    100% { left: 100%; }
+}
+
+/* ================================
+   PRODUCT NAME CARD STYLING
+   As shown in the image - Around product titles
+   ================================ */
+
+/* Product title container - the card around product names */
+.product-title-card {
+    background: white !important;  /* Changed to white */
+    border-radius: 15px;
+    padding: 0.8rem 1.2rem !important;  /* Reduced padding */
+    margin: 0.3rem 0 !important;  /* Reduced margin */
+    border-left: 5px solid #3498db;
+    border-right: 2px solid rgba(52, 152, 219, 0.3);
+    box-shadow: 0 5px 20px rgba(52, 152, 219, 0.15);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Product title text styling - NOT BOLD */
+.product-title-card h3,
+.product-title-card h4 {
+    color: #2c3e50 !important;
+    font-weight: 500 !important;
+    margin: 0 !important;
+    font-size: 1.3rem !important;  /* Changed from 1.3rem to 1.1rem */
+    line-height: 1.4 !important;
+    position: relative;
+    z-index: 1;
+}
+
+/* MORE SPECIFIC - Only apply to h3/h4 in search results */
+div[data-testid="stHorizontalBlock"] .stMarkdown h3,
+div[data-testid="stHorizontalBlock"] .stMarkdown h4,
+div.stMarkdown:has(+ div[data-testid="stHorizontalBlock"]) h3,
+div.stMarkdown:has(+ div[data-testid="stHorizontalBlock"]) h4 {
+    background: white !important;
+    border-radius: 15px !important;
+    padding: 0.8rem 1.2rem !important;
+    margin: 0.3rem 0 !important;
+    border-left: 5px solid #3498db !important;
+    border-right: 2px solid rgba(52, 152, 219, 0.3) !important;
+    box-shadow: 0 5px 20px rgba(52, 152, 219, 0.15) !important;
+    transition: all 0.3s ease !important;
+    font-weight: 500 !important;
+    font-size: 1.1rem !important;
+}
+
+/* And explicitly exclude h3/h4 in the intro section */
+div.stMarkdown:has(.feature-card) h3,
+div.stMarkdown:has(.feature-card) h4,
+div.stMarkdown:has(.design-card) h3,
+div.stMarkdown:has(.design-card) h4,
+div.stMarkdown:has(.stat-card) h3,
+div.stMarkdown:has(.stat-card) h4 {
+    background: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    font-size: inherit !important;
+    font-weight: inherit !important;
+}
+
+/* ================================
+   VISIT BUTTON STYLING
+   Make Visit and Visit Store buttons consistent
+   ================================ */
+
+/* Style all link buttons (Visit, Visit Store) */
+.stLinkButton > button,
+a[data-testid="stLinkButton"] > button,
+div[data-testid="stLinkButton"] > button {
+    background: linear-gradient(135deg, #3498db, #2980b9) !important;
+    color: white !important;
+    border: none !important;
+    padding: 12px 30px !important;
+    text-align: center !important;
+    text-decoration: none !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 16px !important;
+    margin: 4px 2px !important;
+    cursor: pointer !important;
+    border-radius: 30px !important;
+    font-weight: 600 !important;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+    box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4) !important;
+    position: relative !important;
+    overflow: hidden !important;
+    height: 50px !important;
+    min-height: 50px !important;
+    line-height: 26px !important;
+    width: 100% !important;
+}
+
+/* Ripple effect for link buttons */
+.stLinkButton > button::after,
+a[data-testid="stLinkButton"] > button::after {
+    content: '' !important;
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    width: 0 !important;
+    height: 0 !important;
+    background: rgba(255, 255, 255, 0.3) !important;
+    border-radius: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    transition: width 0.6s ease, height 0.6s ease !important;
+}
+
+/* Hover effects for link buttons */
+.stLinkButton > button:hover,
+a[data-testid="stLinkButton"] > button:hover {
+    transform: translateY(-5px) scale(1.05) !important;
+    box-shadow: 0 12px 30px rgba(52, 152, 219, 0.6) !important;
+    background: linear-gradient(135deg, #2980b9, #2573a7) !important;
+}
+
+.stLinkButton > button:hover::after,
+a[data-testid="stLinkButton"] > button:hover::after {
+    width: 300px !important;
+    height: 300px !important;
+}
+
+/* Visit Store button specific styling */
+.stLinkButton > button:contains("🌐 Visit"),
+.stLinkButton > button:contains("Visit Store") {
+    background: linear-gradient(135deg, #9b59b6, #8e44ad) !important;
+    box-shadow: 0 6px 20px rgba(155, 89, 182, 0.4) !important;
+}
+
+.stLinkButton > button:contains("🌐 Visit"):hover,
+.stLinkButton > button:contains("Visit Store"):hover {
+    background: linear-gradient(135deg, #8e44ad, #7d3c98) !important;
+    box-shadow: 0 12px 30px rgba(155, 89, 182, 0.6) !important;
+}
+
+/* Make sure all buttons in search results have same styling */
+.stButton > button,
+.stDownloadButton > button,
+div[data-testid="stDownloadButton"] > button,
+.stForm > button,
+button[data-testid="baseButton-primary"],
+button[data-testid="baseButton-secondary"],
+div[data-testid="stFormSubmitButton"] > button,
+.stLinkButton > button {
+    background: linear-gradient(135deg, #3498db, #2980b9) !important;
+    color: white !important;
+    border: none !important;
+    padding: 12px 30px !important;
+    text-align: center !important;
+    text-decoration: none !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 16px !important;
+    margin: 4px 2px !important;
+    cursor: pointer !important;
+    border-radius: 30px !important;
+    font-weight: 600 !important;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+    box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4) !important;
+    position: relative !important;
+    overflow: hidden !important;
+    height: 50px !important;
+    min-height: 50px !important;
+    line-height: 26px !important;
+    width: 100% !important;
+}
+
+/* Button icons */
+.stButton button span,
+.stLinkButton button span {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px;
+}
+
+/* ================================
+   SEARCH PAGE METRICS CARDS
+   ================================ */
+
+/* Metrics Grid Container */
+.stMetricContainer {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem !important;
+    margin: 1.5rem 0;
+}
+
+/* Individual Metric Card */
+.metric-card {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(248, 249, 250, 0.95));
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 1.5rem 1rem;
+    border: 1px solid rgba(225, 232, 237, 0.8);
+    box-shadow: 0 8px 32px rgba(52, 152, 219, 0.1);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+}
+
+/* Card Hover Effects */
+.metric-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 50px rgba(52, 152, 219, 0.2);
+    border-color: #3498db;
+}
+
+/* Card Background Glow */
+.metric-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(52, 152, 219, 0.08), transparent);
+    transition: left 0.7s ease;
+}
+
+.metric-card:hover::before {
+    left: 100%;
+}
+
+/* Metric Value Styling */
+.metric-card [data-testid="stMetricValue"] {
+    font-size: 1.8rem !important;
+    font-weight: 700 !important;
+    color: #2c3e50 !important;
+    margin-bottom: 0.5rem !important;
+    position: relative;
+    z-index: 2;
+}
+
+/* Metric Label Styling */
+.metric-card [data-testid="stMetricLabel"] {
+    font-size: 0.9rem !important;
+    font-weight: 600 !important;
+    color: #3498db !important;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: relative;
+    z-index: 2;
+}
+
+/* Metric Delta Styling */
+.metric-card [data-testid="stMetricDelta"] {
+    font-size: 0.9rem !important;
+    font-weight: 600 !important;
+    position: relative;
+    z-index: 2;
+}
+
+/* Different Card Colors Based on Metric Type */
+.metric-card.price {
+    border-left: 4px solid #2ecc71;
+    background: linear-gradient(135deg, rgba(46, 204, 113, 0.1), rgba(255, 255, 255, 0.95));
+}
+
+.metric-card.price [data-testid="stMetricLabel"] {
+    color: #27ae60 !important;
+}
+
+.metric-card.rating {
+    border-left: 4px solid #f39c12;
+    background: linear-gradient(135deg, rgba(243, 156, 18, 0.1), rgba(255, 255, 255, 0.95));
+}
+
+.metric-card.rating [data-testid="stMetricLabel"] {
+    color: #d35400 !important;
+}
+
+.metric-card.reviews {
+    border-left: 4px solid #9b59b6;
+    background: linear-gradient(135deg, rgba(155, 89, 182, 0.1), rgba(255, 255, 255, 0.95));
+}
+
+.metric-card.reviews [data-testid="stMetricLabel"] {
+    color: #8e44ad !important;
+}
+
+.metric-card.source {
+    border-left: 4px solid #3498db;
+    background: linear-gradient(135deg, rgba(52, 152, 219, 0.1), rgba(255, 255, 255, 0.95));
+}
+
+.metric-card.source [data-testid="stMetricLabel"] {
+    color: #2980b9 !important;
+}
+
+/* Star Rating in Metric Cards */
+.rating-stars {
+    display: flex;
+    justify-content: center;
+    gap: 2px;
+    margin: 0.5rem 0;
+    position: relative;
+    z-index: 2;
+}
+
+.star {
+    color: #f39c12;
+    font-size: 1.2rem;
+    animation: starGlow 2s ease-in-out infinite;
+    animation-delay: calc(var(--star-index) * 0.2s);
+}
+
+@keyframes starGlow {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.8; transform: scale(1.1); }
+}
+
+/* Price Badge */
+.price-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #2ecc71, #27ae60);
+    color: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-top: 0.5rem;
+    position: relative;
+    z-index: 2;
+}
+
+/* Store Badge */
+.store-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #3498db, #2980b9);
+    color: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-top: 0.5rem;
+    position: relative;
+    z-index: 2;
+    text-transform: uppercase;
+}
+
+/* Animated Icons in Metrics */
+.metric-card .metric-icon {
+    font-size: 2rem;
+    margin-bottom: 0.8rem;
+    position: relative;
+    z-index: 2;
+    animation: iconFloat 3s ease-in-out infinite;
+}
+
+@keyframes iconFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+/* Metrics Container Wrapper */
+.search-metrics-grid {
+    background: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(5px);
+    border-radius: 25px;
+    padding: 2rem;
+    margin: 2rem 0;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+/* Feature cards with 3D effects*/
+.feature-card {
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    color: #2c3e50;
+    padding: 2.5rem;
+    border-radius: 20px;
+    margin: 1.5rem 0;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 1px solid #e1e8ed;
+    position: relative;
+    overflow: hidden;
+}
+
+.feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(52, 152, 219, 0.1), transparent);
+    transition: left 0.5s ease;
+}
+
+.feature-card:hover::before {
+    left: 100%;
+}
+
+.feature-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* Stat cards*/
+.stat-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    margin: 10px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: rgba(255, 255, 255, 0.1);
+    transform: rotate(45deg);
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover::before {
+    transform: rotate(45deg) translate(50%, 50%);
+}
+
+.stat-card:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+}
+
+/* Design cards*/
+.design-card {
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    border-radius: 20px;
+    padding: 2.5rem;
+    margin: 2rem 0;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+    border: 1px solid #e1e8ed;
+    transition: all 0.3s ease;
+}
+
+.design-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 40px rgba(0,0,0,0.15);
+}
+
+/* Visual section*/
+.visual-section {
+    background: linear-gradient(135deg, rgba(245, 247, 250, 0.9) 0%, rgba(195, 207, 226, 0.9) 100%);
+    backdrop-filter: blur(10px);
+    padding: 40px;
+    border-radius: 25px;
+    margin: 20px 0;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.visual-section:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* Floating Animation*/
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+
+.floating {
+    animation: float 3s ease-in-out infinite;
+}
+
+/* Disabled state for ALL buttons */
+.stButton > button:disabled,
+.stDownloadButton > button:disabled,
+div[data-testid="stDownloadButton"] > button:disabled,
+.stForm > button:disabled,
+button[data-testid="baseButton-primary"]:disabled,
+button[data-testid="baseButton-secondary"]:disabled,
+div[data-testid="stFormSubmitButton"] > button:disabled {
+    background: #95a5a6 !important;
+    transform: none !important;
+    box-shadow: none !important;
+    cursor: not-allowed !important;
+}
+
+/* Secondary/back buttons - specific styling */
+button[data-testid="baseButton-secondary"] {
+    background: #ecf0f1 !important;
+    color: #2c3e50 !important;
+    border: 2px solid #bdc3c7 !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1) !important;
+}
+
+button[data-testid="baseButton-secondary"]:hover {
+    background: #dfe6e9 !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Form submit button specific override - Green color for Apply Changes */
+div[data-testid="stFormSubmitButton"] > button {
+    background: linear-gradient(135deg, #2ecc71, #27ae60) !important;
+    box-shadow: 0 6px 20px rgba(46, 204, 113, 0.4) !important;
+}
+
+div[data-testid="stFormSubmitButton"] > button:hover {
+    background: linear-gradient(135deg, #27ae60, #219653) !important;
+    box-shadow: 0 12px 30px rgba(46, 204, 113, 0.6) !important;
+}
+
+/* Keep your existing styles for other pages */
+.section-card {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    margin: 20px 0;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    border-left: 5px solid #3498db;
+    transition: transform 0.3s ease;
+}
+
+.section-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+.step-indicator {
+    display: inline-block;
+    width: 35px;
+    height: 35px;
+    background: linear-gradient(135deg, #3498db, #2980b9);
+    color: white;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 35px;
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+.stButton > button:disabled,
+.stDownloadButton button:disabled {
+    background: #95a5a6;
+    transform: none;
+    box-shadow: none;
+}
+
+.stTextArea textarea, .stTextInput input {
+    border-radius: 10px;
+    border: 2px solid #e1e8ed;
+    padding: 12px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.stTextArea textarea:focus, .stTextInput input:focus {
+    border-color: #3498db;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+}
+
+.stFileUploader > div > div {
+    border: 2px dashed #3498db;
+    border-radius: 12px;
+    padding: 30px;
+    background: rgba(52, 152, 219, 0.05);
+}
+
+.stRadio > div {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid #e1e8ed;
+}
+
+.stSelectbox > div > div {
+    border-radius: 10px;
+    border: 2px solid #e1e8ed;
+}
+
+.stSpinner > div {
+    border-color: #3498db;
+}
+
+.stSuccess {
+    background: linear-gradient(135deg, #2ecc71, #27ae60);
+    color: white;
+    border-radius: 10px;
+    padding: 15px;
+    border: none;
+}
+
+.stError {
+    background: linear-gradient(135deg, #e74c3c, #c0392b);
+    color: white;
+    border-radius: 10px;
+    padding: 15px;
+    border: none;
+}
+
+.stInfo {
+    background: linear-gradient(135deg, #3498db, #2980b9);
+    color: white;
+    border-radius: 10px;
+    padding: 15px;
+    border: none;
+}
+
+.slide-card {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    background: white;
+    margin-bottom: 20px;
+}
+
+.slide-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.footer {
+    text-align: center;
+    padding: 25px;
+    color: #5d6d7e;
+    margin-top: 40px;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 15px;
+    border-top: 3px solid #3498db;
+}
+
+.back-btn {
+    background: #ecf0f1 !important;
+    color: #2c3e50 !important;
+    border: 2px solid #bdc3c7 !important;
+}
+
+.back-btn:hover {
+    background: #dfe6e9 !important;
+    transform: translateY(-2px) !important;
+}
+
+h1 {
+    background: none !important;
+    background-clip: initial !important;
+    -webkit-text-fill-color: initial !important;
+    color: #2c3e50 !important;
+}
+
+.stDownloadButton {
+    display: flex !important;
+    align-items: center !important;
+}
+
+/* Grid layout for search metrics */
+.st-emotion-cache-1v0mbdj {
+    gap: 1.5rem !important;
+}
+
+/* Enhanced metrics styling */
+[data-testid="stMetric"] {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(248, 249, 250, 0.95)) !important;
+    backdrop-filter: blur(10px) !important;
+    border-radius: 20px !important;
+    padding: 1.5rem !important;
+    border: 1px solid rgba(225, 232, 237, 0.8) !important;
+    box-shadow: 0 8px 32px rgba(52, 152, 219, 0.1) !important;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+}
+
+[data-testid="stMetric"]:hover {
+    transform: translateY(-5px) !important;
+    box-shadow: 0 20px 50px rgba(52, 152, 219, 0.2) !important;
+    border-color: #3498db !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .metric-card {
+        padding: 1rem 0.5rem;
+    }
+    
+    .metric-card [data-testid="stMetricValue"] {
+        font-size: 1.5rem !important;
+    }
+    
+    .metric-card [data-testid="stMetricLabel"] {
+        font-size: 0.8rem !important;
+    }
+    
+    .stMetricContainer {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 1rem !important;
+    }
+    
+    .product-title-card {
+        padding: 1rem;
+    }
+    
+    .stMarkdown h3,
+    .stMarkdown h4 {
+        padding: 0.8rem 1rem !important;
+        font-size: 1.1rem !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .stMetricContainer {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* =========================================
+   REAL FIX FOR ALL BUTTONS - Consistent Interactivity
+   ========================================= */
+
+/* REGULAR st.button - Make sure they're interactive */
+.stButton > button,
+.stDownloadButton > button,
+div[data-testid="stDownloadButton"] > button,
+.stForm > button,
+button[data-testid="baseButton-primary"],
+button[data-testid="baseButton-secondary"],
+div[data-testid="stFormSubmitButton"] > button {
+    background: linear-gradient(135deg, #3498db, #2980b9) !important;
+    color: white !important;
+    border: none !important;
+    padding: 12px 30px !important;
+    text-align: center !important;
+    text-decoration: none !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 16px !important;
+    margin: 4px 2px !important;
+    cursor: pointer !important;
+    border-radius: 30px !important;
+    font-weight: 600 !important;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+    box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4) !important;
+    position: relative !important;
+    overflow: hidden !important;
+    height: 50px !important;
+    min-height: 50px !important;
+    line-height: 26px !important;
+    width: 100% !important;
+}
+
+/* Hover effects for ALL regular buttons - SAME as link_button */
+.stButton > button:hover,
+.stDownloadButton > button:hover,
+div[data-testid="stDownloadButton"] > button:hover,
+.stForm > button:hover,
+button[data-testid="baseButton-primary"]:hover,
+button[data-testid="baseButton-secondary"]:hover,
+div[data-testid="stFormSubmitButton"] > button:hover {
+    transform: translateY(-5px) scale(1.05) !important;
+    box-shadow: 0 12px 30px rgba(52, 152, 219, 0.6) !important;
+    background: linear-gradient(135deg, #2980b9, #2573a7) !important;
+}
+
+/* Ripple effect for ALL regular buttons - SAME as link_button */
+.stButton > button::after,
+.stDownloadButton > button::after,
+div[data-testid="stDownloadButton"] > button::after,
+.stForm > button::after,
+button[data-testid="baseButton-primary"]::after,
+button[data-testid="baseButton-secondary"]::after,
+div[data-testid="stFormSubmitButton"] > button::after {
+    content: "" !important;
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    width: 0 !important;
+    height: 0 !important;
+    background: rgba(255, 255, 255, 0.3) !important;
+    border-radius: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    transition: width 0.6s ease, height 0.6s ease !important;
+}
+
+/* Hover ripple for ALL regular buttons */
+.stButton > button:hover::after,
+.stDownloadButton > button:hover::after,
+div[data-testid="stDownloadButton"] > button:hover::after,
+.stForm > button:hover::after,
+button[data-testid="baseButton-primary"]:hover::after,
+button[data-testid="baseButton-secondary"]:hover::after,
+div[data-testid="stFormSubmitButton"] > button:hover::after {
+    width: 300px !important;
+    height: 300px !important;
+}
+
+/* =========================================
+   st.link_button (Anchor based) - Keep same styling
+   ========================================= */
+
+/* Target the anchor rendered by st.link_button */
+div[data-testid="stLinkButton"] a,
+a[data-testid="stLinkButton"] {
+    background: linear-gradient(135deg, #3498db, #2980b9) !important;
+    color: white !important;
+    text-decoration: none !important;
+    padding: 12px 30px !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    border-radius: 30px !important;
+    height: 50px !important;
+    min-height: 50px !important;
+    width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    cursor: pointer !important;
+    position: relative !important;
+    overflow: hidden !important;
+    border: none !important;
+    box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4) !important;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+    margin: 4px 2px !important;
+}
+
+/* Hover effects for link_button - SAME as regular buttons */
+div[data-testid="stLinkButton"] a:hover,
+a[data-testid="stLinkButton"]:hover {
+    transform: translateY(-5px) scale(1.05) !important;
+    box-shadow: 0 12px 30px rgba(52, 152, 219, 0.6) !important;
+    background: linear-gradient(135deg, #2980b9, #2573a7) !important;
+}
+
+/* Ripple effect for link_button */
+div[data-testid="stLinkButton"] a::after,
+a[data-testid="stLinkButton"]::after {
+    content: "" !important;
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    width: 0 !important;
+    height: 0 !important;
+    background: rgba(255, 255, 255, 0.3) !important;
+    border-radius: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    transition: width 0.6s ease, height 0.6s ease !important;
+}
+
+div[data-testid="stLinkButton"] a:hover::after,
+a[data-testid="stLinkButton"]:hover::after {
+    width: 300px !important;
+    height: 300px !important;
+}
+
+/* =========================================
+   SPECIAL BUTTON TYPES - Consistent across all
+   ========================================= */
+
+/* Visit Store button styling for ALL button types */
+div[data-testid="stLinkButton"] a:contains("🌐 Visit"),
+div[data-testid="stLinkButton"] a:contains("Visit Store"),
+.stButton > button:contains("🌐 Visit"),
+.stButton > button:contains("Visit Store"),
+.stLinkButton > button:contains("🌐 Visit"),
+.stLinkButton > button:contains("Visit Store") {
+    background: linear-gradient(135deg, #9b59b6, #8e44ad) !important;
+    box-shadow: 0 6px 20px rgba(155, 89, 182, 0.4) !important;
+}
+
+/* Visit Store hover effects for ALL */
+div[data-testid="stLinkButton"] a:contains("🌐 Visit"):hover,
+div[data-testid="stLinkButton"] a:contains("Visit Store"):hover,
+.stButton > button:contains("🌐 Visit"):hover,
+.stButton > button:contains("Visit Store"):hover,
+.stLinkButton > button:contains("🌐 Visit"):hover,
+.stLinkButton > button:contains("Visit Store"):hover {
+    background: linear-gradient(135deg, #8e44ad, #7d3c98) !important;
+    box-shadow: 0 12px 30px rgba(155, 89, 182, 0.6) !important;
+}
+
+/* Form submit button (green) for ALL */
+div[data-testid="stFormSubmitButton"] > button {
+    background: linear-gradient(135deg, #2ecc71, #27ae60) !important;
+    box-shadow: 0 6px 20px rgba(46, 204, 113, 0.4) !important;
+}
+
+div[data-testid="stFormSubmitButton"] > button:hover {
+    background: linear-gradient(135deg, #27ae60, #219653) !important;
+    box-shadow: 0 12px 30px rgba(46, 204, 113, 0.6) !important;
+}
+
+/* Secondary/back buttons for ALL */
+button[data-testid="baseButton-secondary"] {
+    background: #ecf0f1 !important;
+    color: #2c3e50 !important;
+    border: 2px solid #bdc3c7 !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1) !important;
+}
+
+button[data-testid="baseButton-secondary"]:hover {
+    background: #dfe6e9 !important;
+    transform: translateY(-5px) scale(1.05) !important;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Button icons for ALL */
+.stButton button span,
+.stLinkButton button span,
+div[data-testid="stLinkButton"] a span {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px;
+}
+
+/* Disabled state for ALL buttons */
+.stButton > button:disabled,
+.stDownloadButton > button:disabled,
+div[data-testid="stDownloadButton"] > button:disabled,
+.stForm > button:disabled,
+button[data-testid="baseButton-primary"]:disabled,
+button[data-testid="baseButton-secondary"]:disabled,
+div[data-testid="stFormSubmitButton"] > button:disabled {
+    background: #95a5a6 !important;
+    transform: none !important;
+    box-shadow: none !important;
+    cursor: not-allowed !important;
+}
+
+.stButton > button:disabled:hover,
+.stDownloadButton > button:disabled:hover,
+button[data-testid="baseButton-primary"]:disabled:hover,
+button[data-testid="baseButton-secondary"]:disabled:hover {
+    transform: none !important;
+    background: #95a5a6 !important;
+    box-shadow: none !important;
+}
+
+/* =========================================
+   PRODUCT TITLE CARD FOR OVERVIEW PAGE
+   ========================================= */
+
+/* Product title on overview page - same card styling */
+.product-overview-title {
+    background: white !important;
+    border-radius: 15px !important;
+    padding: 1.5rem 2rem !important;
+    margin: 1rem 0 2rem 0 !important;
+    border-left: 6px solid #3498db !important;
+    border-right: 3px solid rgba(52, 152, 219, 0.3) !important;
+    box-shadow: 0 8px 25px rgba(52, 152, 219, 0.15) !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    position: relative !important;
+    overflow: hidden !important;
+}
+
+/* Product title text */
+.product-overview-title h1,
+.product-overview-title h2 {
+    color: #2c3e50 !important;
+    font-weight: 600 !important;
+    margin: 0 0 0.5rem 0 !important;
+    font-size: 1.8rem !important;
+    line-height: 1.4 !important;
+    position: relative !important;
+    z-index: 1;
+}
+
+/* Product subtitle/brand */
+.product-overview-title p,
+.product-overview-title .product-subtitle {
+    color: #5d6d7e !important;
+    font-size: 1rem !important;
+    margin: 0 !important;
+    position: relative !important;
+    z-index: 1;
+}
+
+/* Hover effect */
+.product-overview-title:hover {
+    transform: translateY(-5px) !important;
+    box-shadow: 0 15px 35px rgba(52, 152, 219, 0.25) !important;
+    border-left-color: #9b59b6 !important;
+}
+
+/* =========================================
+   TABS STYLING FOR OVERVIEW PAGE
+   ========================================= */
+
+/* Tabs container */
+.stTabs [data-baseweb="tab-list"] {
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef) !important;
+    border-radius: 12px !important;
+    padding: 0.5rem !important;
+    margin: 1.5rem 0 !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08) !important;
+    border: 1px solid #e1e8ed !important;
+    gap: 0.5rem !important;
+}
+
+/* Individual tab */
+.stTabs [data-baseweb="tab"] {
+    background: transparent !important;
+    color: #5d6d7e !important;
+    font-weight: 600 !important;
+    font-size: 0.95rem !important;
+    padding: 0.8rem 1.5rem !important;
+    border-radius: 8px !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    border: none !important;
+    margin: 0 2px !important;
+}
+
+/* Active tab */
+.stTabs [data-baseweb="tab"][aria-selected="true"] {
+    background: linear-gradient(135deg, #3498db, #2980b9) !important;
+    color: white !important;
+    box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3) !important;
+    transform: translateY(-2px) !important;
+}
+
+/* Hover tab */
+.stTabs [data-baseweb="tab"]:hover:not([aria-selected="true"]) {
+    background: rgba(52, 152, 219, 0.1) !important;
+    color: #3498db !important;
+    transform: translateY(-1px) !important;
+}
+
+/* Tab hover animation */
+.stTabs [data-baseweb="tab"]::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #3498db, #9b59b6);
+    border-radius: 3px;
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+
+.stTabs [data-baseweb="tab"]:hover::after {
+    width: 70%;
+}
+
+/* Active tab indicator */
+.stTabs [data-baseweb="tab"][aria-selected="true"]::after {
+    width: 80% !important;
+    background: white !important;
+}
+
+/* Tab content area */
+.stTabs [data-baseweb="tab-panel"] {
+    background: white !important;
+    border-radius: 15px !important;
+    padding: 2rem !important;
+    margin-top: 1rem !important;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08) !important;
+    border: 1px solid #e1e8ed !important;
+    animation: fadeIn 0.5s ease !important;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================
+   METRICS CARDS FOR PRODUCT DETAILS
+   ========================================= */
+
+/* Container for price, rating, reviews metrics */
+.product-metrics-grid {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)) !important;
+    gap: 1rem !important;
+    margin: 1.5rem 0 !important;
+}
+
+/* Individual metric card */
+.product-metric-card {
+    background: white !important;
+    border-radius: 12px !important;
+    padding: 1.2rem !important;
+    border-left: 4px solid #3498db !important;
+    box-shadow: 0 5px 15px rgba(52, 152, 219, 0.1) !important;
+    transition: all 0.3s ease !important;
+    text-align: center !important;
+}
+
+.product-metric-card:hover {
+    transform: translateY(-3px) !important;
+    box-shadow: 0 8px 25px rgba(52, 152, 219, 0.2) !important;
+    border-left-color: #9b59b6 !important;
+}
+
+/* Metric labels */
+.product-metric-label {
+    color: #5d6d7e !important;
+    font-size: 0.85rem !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    margin-bottom: 0.5rem !important;
+}
+
+/* Metric values */
+.product-metric-value {
+    color: #2c3e50 !important;
+    font-size: 1.5rem !important;
+    font-weight: 700 !important;
+    margin: 0 !important;
+}
+
+/* Specific metric colors */
+.product-metric-card.price .product-metric-value {
+    color: #27ae60 !important;
+}
+
+.product-metric-card.rating .product-metric-value {
+    color: #f39c12 !important;
+}
+
+.product-metric-card.reviews .product-metric-value {
+    color: #9b59b6 !important;
+}
+
+.product-metric-card.source .product-metric-value {
+    color: #3498db !important;
+}
+
+/* =========================================
+   BUTTONS IN PRODUCT DETAILS PAGE
+   ========================================= */
+
+/* Container for Add to Cart and Visit Store buttons */
+.product-buttons-container {
+    display: flex !important;
+    gap: 1rem !important;
+    margin: 1.5rem 0 !important;
+}
+
+/* Add to Cart button specific styling */
+.stButton > button:contains("Add to Cart"),
+button:contains("Add to Cart") {
+    background: linear-gradient(135deg, #2ecc71, #27ae60) !important;
+    box-shadow: 0 6px 20px rgba(46, 204, 113, 0.4) !important;
+    flex: 1 !important;
+}
+
+.stButton > button:contains("Add to Cart"):hover,
+button:contains("Add to Cart"):hover {
+    background: linear-gradient(135deg, #27ae60, #219653) !important;
+    box-shadow: 0 12px 30px rgba(46, 204, 113, 0.6) !important;
+}
+
+/* Visit Store button specific styling */
+.stButton > button:contains("Visit Store"),
+button:contains("Visit Store"),
+div[data-testid="stLinkButton"] a:contains("Visit Store") {
+    background: linear-gradient(135deg, #9b59b6, #8e44ad) !important;
+    box-shadow: 0 6px 20px rgba(155, 89, 182, 0.4) !important;
+    flex: 1 !important;
+}
+
+.stButton > button:contains("Visit Store"):hover,
+button:contains("Visit Store"):hover,
+div[data-testid="stLinkButton"] a:contains("Visit Store"):hover {
+    background: linear-gradient(135deg, #8e44ad, #7d3c98) !important;
+    box-shadow: 0 12px 30px rgba(155, 89, 182, 0.6) !important;
+}
+
+/* =========================================
+   SECTION CARDS IN TAB CONTENT
+   ========================================= */
+
+/* Cards inside tab content */
+.tab-section-card {
+    background: white !important;
+    border-radius: 12px !important;
+    padding: 1.5rem !important;
+    margin: 1rem 0 !important;
+    border-left: 4px solid #e1e8ed !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05) !important;
+    transition: all 0.3s ease !important;
+}
+
+.tab-section-card:hover {
+    border-left-color: #3498db !important;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08) !important;
+    transform: translateY(-2px) !important;
+}
+
+/* Section headers in tabs */
+.tab-section-card h3,
+.tab-section-card h4 {
+    color: #2c3e50 !important;
+    font-weight: 600 !important;
+    margin-top: 0 !important;
+    margin-bottom: 1rem !important;
+    padding-bottom: 0.5rem !important;
+    border-bottom: 2px solid #f1f3f5 !important;
+}
+
+/* =========================================
+   SPECIFIC TAB CONTENT STYLING
+   ========================================= */
+
+/* Overview tab specific */
+.overview-content p {
+    line-height: 1.6 !important;
+    color: #5d6d7e !important;
+    margin-bottom: 1rem !important;
+}
+
+/* Specifications tab */
+.specs-grid {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)) !important;
+    gap: 1rem !important;
+}
+
+.spec-item {
+    display: flex !important;
+    justify-content: space-between !important;
+    padding: 0.8rem 0 !important;
+    border-bottom: 1px dashed #e1e8ed !important;
+}
+
+.spec-label {
+    color: #5d6d7e !important;
+    font-weight: 500 !important;
+}
+
+.spec-value {
+    color: #2c3e50 !important;
+    font-weight: 600 !important;
+}
+
+/* Reviews tab */
+.review-card {
+    background: #f8f9fa !important;
+    border-radius: 10px !important;
+    padding: 1.2rem !important;
+    margin: 1rem 0 !important;
+    border-left: 3px solid #f39c12 !important;
+}
+
+.review-header {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    margin-bottom: 0.8rem !important;
+}
+
+.reviewer-name {
+    color: #2c3e50 !important;
+    font-weight: 600 !important;
+}
+
+.review-rating {
+    color: #f39c12 !important;
+    font-weight: 600 !important;
+}
+
+/* Responsive adjustments for overview page */
+@media (max-width: 768px) {
+    .product-overview-title {
+        padding: 1.2rem 1.5rem !important;
+    }
+    
+    .product-overview-title h1,
+    .product-overview-title h2 {
+        font-size: 1.5rem !important;
+    }
+    
+    .product-metrics-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+    
+    .product-buttons-container {
+        flex-direction: column !important;
+    }
+    
+    .stTabs [data-baseweb="tab"] {
+        padding: 0.6rem 1rem !important;
+        font-size: 0.85rem !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .product-metrics-grid {
+        grid-template-columns: 1fr !important;
+    }
+    
+    .specs-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* =========================================
+   TABS STYLING FOR OVERVIEW PAGE - FIXED
+   ========================================= */
+
+/* Remove the bottom red line and white line */
+.stTabs [data-baseweb="tab"]::after {
+    content: none !important; /* Remove the red line */
+}
+
+.stTabs [data-baseweb="tab"][aria-selected="true"]::after {
+    content: none !important; /* Remove the white line */
+}
+
+/* Make tabs fill available space and center content */
+.stTabs [data-baseweb="tab-list"] {
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef) !important;
+    border-radius: 12px !important;
+    padding: 0.5rem !important;
+    margin: 1.5rem 0 !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08) !important;
+    border: 1px solid #e1e8ed !important;
+    gap: 0.5rem !important;
+    display: flex !important;
+    justify-content: center !important; /* Center tabs */
+    flex-wrap: wrap !important;
+}
+
+/* Individual tab - make them fill space equally */
+.stTabs [data-baseweb="tab"] {
+    background: transparent !important;
+    color: #5d6d7e !important;
+    font-weight: 600 !important;
+    font-size: 0.95rem !important;
+    padding: 0.8rem 1.5rem !important;
+    border-radius: 8px !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    border: none !important;
+    margin: 0 2px !important;
+    flex: 1 !important; /* Make tabs fill space equally */
+    text-align: center !important; /* Center text */
+    min-width: 120px !important; /* Minimum width for each tab */
+    position: relative !important;
+    overflow: hidden !important;
+}
+
+/* Active tab - better styling without bottom lines */
+.stTabs [data-baseweb="tab"][aria-selected="true"] {
+    background: linear-gradient(135deg, #3498db, #2980b9) !important;
+    color: white !important;
+    box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3) !important;
+    transform: translateY(-2px) !important;
+    border: none !important;
+}
+
+/* Hover tab */
+.stTabs [data-baseweb="tab"]:hover:not([aria-selected="true"]) {
+    background: rgba(52, 152, 219, 0.15) !important;
+    color: #3498db !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 2px 8px rgba(52, 152, 219, 0.2) !important;
+}
+
+/* =========================================
+   PRODUCT TITLE CARD FOR OVERVIEW PAGE - FIXED
+   ========================================= */
+
+/* Make product title card look EXACTLY like search page cards */
+.product-overview-title,
+.stMarkdown h1:first-of-type,  /* Target the first h1 on the page */
+.stMarkdown h2:first-of-type { /* Target the first h2 on the page */
+    background: white !important;
+    border-radius: 15px !important;
+    padding: 0.8rem 1.2rem !important; /* Same as search page */
+    margin: 0.3rem 0 1.5rem 0 !important; /* Same as search page */
+    border-left: 5px solid #3498db !important; /* Same as search page */
+    border-right: 2px solid rgba(52, 152, 219, 0.3) !important; /* Same as search page */
+    box-shadow: 0 5px 20px rgba(52, 152, 219, 0.15) !important; /* Same as search page */
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    position: relative !important;
+    overflow: hidden !important;
+}
+
+/* Product title text - match search page styling */
+.product-overview-title h1,
+.product-overview-title h2,
+.stMarkdown h1:first-of-type,
+.stMarkdown h2:first-of-type {
+    color: #2c3e50 !important;
+    font-weight: 500 !important; /* NOT bold like before */
+    margin: 0 !important;
+    font-size: 1.3rem !important; /* Same size as search page */
+    line-height: 1.4 !important;
+    position: relative !important;
+    z-index: 1;
+}
+
+/* Product subtitle - smaller text */
+.product-overview-title p,
+.product-overview-title .product-subtitle,
+.product-overview-title + p { /* Paragraph right after the title */
+    color: #5d6d7e !important;
+    font-size: 0.9rem !important;
+    margin: 0.3rem 0 0 0 !important;
+    position: relative !important;
+    z-index: 1;
+    font-weight: 400 !important;
+}
+
+/* Hover effect - same as search page */
+.product-overview-title:hover,
+.stMarkdown h1:first-of-type:hover,
+.stMarkdown h2:first-of-type:hover {
+    transform: translateY(-3px) !important; /* Same as search page */
+    box-shadow: 0 10px 30px rgba(52, 152, 219, 0.25) !important; /* Same as search page */
+    border-left-color: #9b59b6 !important; /* Same as search page */
+}
+
+/* =========================================
+   ADD THESE TO YOUR EXISTING MEDIA QUERIES
+   ========================================= */
+
+@media (max-width: 768px) {
+    /* Adjust tabs for mobile */
+    .stTabs [data-baseweb="tab"] {
+        padding: 0.6rem 0.8rem !important;
+        font-size: 0.85rem !important;
+        min-width: 90px !important;
+    }
+    
+    /* Adjust product title for mobile */
+    .product-overview-title,
+    .stMarkdown h1:first-of-type,
+    .stMarkdown h2:first-of-type {
+        padding: 0.8rem 1rem !important;
+        font-size: 1.1rem !important;
+    }
+}
+
+@media (max-width: 480px) {
+    /* Stack tabs vertically on very small screens */
+    .stTabs [data-baseweb="tab-list"] {
+        flex-direction: column !important;
+    }
+    
+    .stTabs [data-baseweb="tab"] {
+        width: 100% !important;
+        min-width: auto !important;
+    }
+}
+
+/* =========================================
+   SPECIFIC FOR OVERVIEW PAGE PRODUCT TITLE
+   ========================================= */
+
+/* Target the specific class used in your HTML */
+.overview-product-title {
+    background: white !important;
+    border-radius: 15px !important;
+    padding: 1rem 1.5rem !important; /* Increased padding */
+    margin: 1rem 0 1.5rem 0 !important;
+    border-left: 5px solid #3498db !important;
+    border-right: 2px solid rgba(52, 152, 219, 0.3) !important;
+    box-shadow: 0 5px 20px rgba(52, 152, 219, 0.15) !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    position: relative !important;
+    overflow: hidden !important;
+}
+
+/* Make the text bigger and bold */
+.overview-product-title {
+    font-size: 1.5rem !important; /* Increased size */
+    font-weight: 600 !important; /* Made it bold */
+    color: #2c3e50 !important;
+    line-height: 1.4 !important;
+    margin: 0 !important;
+    text-align: left !important;
+}
+
+/* Hover effect */
+.overview-product-title:hover {
+    transform: translateY(-3px) !important;
+    box-shadow: 0 10px 30px rgba(52, 152, 219, 0.25) !important;
+    border-left-color: #9b59b6 !important;
+}
+
+/* If you want to be even more specific, target it as a div */
+div.overview-product-title {
+    font-size: 1.5rem !important;
+    font-weight: 600 !important;
+    color: #2c3e50 !important;
+    line-height: 1.4 !important;
+}
